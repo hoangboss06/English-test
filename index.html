@@ -108,18 +108,21 @@
       font-size: 14px;
     }
 
-    input[type="text"] {
+    input[type="text"], select.vocab-select {
       width: 100%;
       padding: 11px 13px;
       border: 1.5px solid var(--border);
       border-radius: 10px;
       font-size: 15px;
-      transition: border-color 0.2s;
+      background: #fff;
+      color: var(--text);
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
-    input[type="text"]:focus {
+    input[type="text"]:focus, select.vocab-select:focus {
       outline: none;
       border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
     }
 
     .error-msg {
@@ -179,7 +182,7 @@
 
     .fill-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
       gap: 14px;
     }
 
@@ -313,20 +316,20 @@
     <form id="quizForm" class="hidden">
       <!-- Task 1 -->
       <section class="card">
-        <h2 class="section-title">Task 1: Điền từ tương ứng với hình ảnh</h2>
-        <p class="section-desc">Quan sát hình minh họa và điền từ tiếng Anh phù hợp vào ô trống (không hiển thị đáp án trong lúc làm).</p>
+        <h2 class="section-title">Task 1: Chọn từ tương ứng với hình ảnh</h2>
+        <p class="section-desc">Quan sát hình minh họa và chọn đáp án đúng trong danh sách xổ xuống (không hiển thị đúng/sai trong lúc làm).</p>
         <div class="word-bank">
-          <strong>Từ gợi ý:</strong> singer, teacher, doctor, taxi driver, shop assistant, worker, swim, jump, ski, draw, ride, play football, eat, go to school, have, study
+          <strong>Ngân hàng từ Task 1:</strong> singer, teacher, doctor, taxi driver, shop assistant, worker, swim, jump, ski, draw, ride, play football, eat, go to school, have, study
         </div>
         <div id="task1Grid" class="fill-grid"></div>
       </section>
 
       <!-- Task 2 -->
       <section class="card">
-        <h2 class="section-title">Task 2: Điền từ / cụm từ tương ứng với hình ảnh</h2>
-        <p class="section-desc">Quan sát hình minh họa và điền từ hoặc cụm từ tiếng Anh tương ứng vào ô trống.</p>
+        <h2 class="section-title">Task 2: Chọn từ / cụm từ tương ứng với hình ảnh</h2>
+        <p class="section-desc">Quan sát hình minh họa và chọn từ hoặc cụm từ tiếng Anh tương ứng trong danh sách xổ xuống.</p>
         <div class="word-bank">
-          <strong>Từ / cụm từ gợi ý:</strong> go sightseeing, go camping, sunbathe, visit pagodas, go to a guided tour, go to a themed park, go hiking, stay on a farm, visit grandparents, go to the cinema, straight hair, a mustache, bald, a beard, curly hair, short/tall
+          <strong>Ngân hàng từ Task 2:</strong> go sightseeing, go camping, sunbathe, visit pagodas, go to a guided tour, go to a themed park, go hiking, stay on a farm, visit grandparents, go to the cinema, straight hair, a mustache, bald, a beard, curly hair, short/tall
         </div>
         <div id="task2Grid" class="fill-grid"></div>
       </section>
@@ -424,11 +427,24 @@
     };
 
     // =========================================================================
-    // 3. DỮ LIỆU ĐỀ KIỂM TRA 3 (Task 1: 16 câu, Task 2: 16 câu, Task 3: 20 câu)
+    // 3. NGÂN HÀNG ĐÁP ÁN XỔ XUỐNG & DỮ LIỆU ĐỀ KIỂM TRA 3
     // =========================================================================
+    const task1Choices = [
+      "singer", "teacher", "doctor", "taxi driver", "shop assistant", "worker",
+      "swim", "jump", "ski", "draw", "ride", "play football",
+      "eat", "go to school", "have", "study"
+    ];
+
+    const task2Choices = [
+      "go sightseeing", "go camping", "sunbathe", "visit pagodas",
+      "go to a guided tour", "go to a themed park", "go hiking", "stay on a farm",
+      "visit grandparents", "go to the cinema", "straight hair", "a mustache",
+      "bald", "a beard", "curly hair", "short/tall"
+    ];
+
     const task1Data = [
       { id: "t1_01", icon: "teacher", answers: ["teacher"] },
-      { id: "t1_02", icon: "shop_assistant", answers: ["shop assistant", "shop assitant"] },
+      { id: "t1_02", icon: "shop_assistant", answers: ["shop assistant"] },
       { id: "t1_03", icon: "have", answers: ["have"] },
       { id: "t1_04", icon: "ride", answers: ["ride"] },
       { id: "t1_05", icon: "singer", answers: ["singer"] },
@@ -446,7 +462,7 @@
     ];
 
     const task2Data = [
-      { id: "t2_01", icon: "go_sightseeing", answers: ["go sightseeing", "go sight seeing"] },
+      { id: "t2_01", icon: "go_sightseeing", answers: ["go sightseeing"] },
       { id: "t2_02", icon: "go_camping", answers: ["go camping"] },
       { id: "t2_03", icon: "sunbathe", answers: ["sunbathe"] },
       { id: "t2_04", icon: "visit_pagodas", answers: ["visit pagodas"] },
@@ -458,7 +474,7 @@
       { id: "t2_10", icon: "go_to_cinema", answers: ["go to the cinema"] },
       { id: "t2_11", icon: "mustache", answers: ["a mustache"] },
       { id: "t2_12", icon: "bald", answers: ["bald"] },
-      { id: "t2_13", icon: "short_tall", answers: ["short/tall", "short", "tall"] },
+      { id: "t2_13", icon: "short_tall", answers: ["short/tall"] },
       { id: "t2_14", icon: "beard", answers: ["a beard"] },
       { id: "t2_15", icon: "curly_hair", answers: ["curly hair"] },
       { id: "t2_16", icon: "straight_hair", answers: ["straight hair"] }
@@ -510,10 +526,15 @@
       return (str || "").trim().toLowerCase().replace(/\s+/g, " ");
     }
 
-    function renderFillTask(items, containerId, prefixLabel) {
+    function renderSelectTask(items, choices, containerId, prefixLabel) {
       const container = document.getElementById(containerId);
       container.innerHTML = "";
       items.forEach((item, idx) => {
+        const optionsHtml = [
+          `<option value="">-- Chọn đáp án --</option>`,
+          ...choices.map(choice => `<option value="${choice}">${choice}</option>`)
+        ].join("");
+
         const div = document.createElement("div");
         div.className = "fill-item";
         div.innerHTML = `
@@ -523,7 +544,9 @@
               ${svgIcons[item.icon] || ""}
             </div>
           </div>
-          <input type="text" id="${item.id}" placeholder="Nhập từ tiếng Anh..." />
+          <select id="${item.id}" class="vocab-select" aria-label="${prefixLabel} #${idx + 1}">
+            ${optionsHtml}
+          </select>
         `;
         container.appendChild(div);
       });
@@ -608,8 +631,8 @@
         startedAt: new Date().toISOString()
       };
 
-      renderFillTask(task1Data, "task1Grid", "Task 1");
-      renderFillTask(task2Data, "task2Grid", "Task 2");
+      renderSelectTask(task1Data, task1Choices, "task1Grid", "Task 1");
+      renderSelectTask(task2Data, task2Choices, "task2Grid", "Task 2");
       renderTask3();
 
       document.getElementById("loginCard").classList.add("hidden");
